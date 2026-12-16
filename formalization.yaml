@@ -1,0 +1,136 @@
+version: "v0.4"
+
+project:
+  name: "Optimal size and depth of a 4 × 4 Young merger"
+  description: >-
+    A fixed network that sorts every row- and column-sorted 4 × 4 array in
+    row-major order needs at least 21 comparators and at least four layers.
+    The same 16-wire network attains both bounds. The proof checks a lower-bound
+    certificate on Boolean inputs and lifts the construction to total preorders.
+  authors: ["Syed Ahsan Ghaffar"]
+  responsible_maintainers: ["Syed Ahsan Ghaffar"]
+  license: "MIT"
+
+classification:
+  arxiv: ["cs.DS", "cs.LO"]
+  msc2020: ["68P10", "68V20"]
+
+sources:
+  - title: "Young Merge: Optimal 4 × 4 mergers and smaller sorting networks"
+    authors: ["Syed Ahsan Ghaffar"]
+    id: "https://doi.org/10.5281/zenodo.25304469"
+    type: "preprint"
+    relationship: "formalizes"
+    note: "Only the 4 × 4 size and depth theorem."
+  - title: "Young Merge, v1.0.0, optimal4"
+    authors: ["Syed Ahsan Ghaffar"]
+    id: "https://github.com/Syed-ghaffar/young-merge/tree/1d1d4e2e73e4633645171b4958e3eac425e42ba8/optimal4/lean"
+    relationship: "adapts"
+    type: "formalization"
+    license: "MIT"
+    note: "The proof, including all certificate blocks, is ported to Lean modules and given a single combined statement."
+  - title: "An Answer to the Bose-Nelson Sorting Problem for 11 and 12 Channels"
+    authors: ["Jannis Harder"]
+    id: "https://arxiv.org/abs/2012.04400"
+    location: "Theorem 26"
+    type: "paper"
+    relationship: "background"
+    note: "The pruning and Huffman bounds motivate the weight argument in YoungMerge.Prune."
+  - title: "Large [g,d] Sorting Networks"
+    authors: ["David C. Van Voorhis"]
+    id: "STAN-CS-71-239"
+    location: "Stanford University, 1971, pp. 5–6"
+    type: "technical report"
+    relationship: "background"
+    note: "Earlier construction with 21 comparisons."
+  - title: "Littlewood 2-Cores of Young Diagrams and a Machine-Checked Improvement to Van Voorhis’s Sorting Networks"
+    authors: ["Anton Totomanov"]
+    id: "https://github.com/sortforge/sortforge/blob/3dea4a700173a6cb29383692b6d043e06307069d/paper/main.tex#L607"
+    type: "preprint"
+    relationship: "background"
+    note: "In this version, Section 6, Problem 2 asks whether 21 comparators are necessary for the 4 × 4 case."
+  - title: "Littlewood 2-Cores of Young Diagrams and a Machine-Checked Improvement to Van Voorhis’s Sorting Networks (revised)"
+    authors: ["Anton Totomanov"]
+    id: "https://github.com/sortforge/sortforge/blob/ee56ffc54d3c01e831dd446a7a3c6887c7933ec9/paper/main.tex#L607"
+    location: "Section 6, Problem 2 and bibliography, SortForge pull request #14"
+    type: "preprint"
+    relationship: "background"
+    note: >-
+      Totomanov cites Syed Ahsan Ghaffar’s Young Merge preprint and credits
+      Ghaffar with resolving the 4 × 4 case in Lean 4. The revised paper records
+      the exact minimum of 21 comparators and the minimum depth of four.
+  - title: "SortForge"
+    id: "https://github.com/sortforge/sortforge/tree/3dea4a700173a6cb29383692b6d043e06307069d"
+    relationship: "adapts"
+    type: "software"
+    license: "MIT"
+    note: "The explicit network used for the upper bound. See licenses/SortForge.txt."
+
+related_formalizations:
+  - id: "https://github.com/Syed-ghaffar/young-merge/tree/1d1d4e2e73e4633645171b4958e3eac425e42ba8/optimal4/lean"
+    relationship: "adapts"
+    note: "This project contains the proof development and embeds the certificate. It does not import the earlier repository."
+
+status:
+  scope: >-
+    The two independent lower bounds cover fixed directed compare-exchange lists
+    on 16 wires with no auxiliary storage. Inputs for the lower bounds are Boolean.
+    The witness sorts arbitrary keys with a Boolean-valued total transitive comparison.
+    Depth counts layers with disjoint endpoints. Adaptive algorithms, classification
+    of optimal networks, larger constructions and asymptotic results are outside scope.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["gpt-6.3-astra"]
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        Coding agents used Python for circuit search and certificate generation,
+        Lean 4.35.0 for the proofs and certificate replay, and Lake and Lean export
+        checkers for the module port and statement comparison.
+      cost:
+        wall_time: "Not tracked separately for this result."
+        spend_usd: "not tracked"
+        hardware: "Local Windows machine and hosted model inference."
+      prompting_notes: >-
+        Investigate mathematical problems, search for sorting networks, prove and
+        check the bounds, then isolate the 4 × 4 result for independent checking.
+  spend_usd: "not tracked"
+  notes: >-
+    Syed Ahsan Ghaffar initiated and directed the project and worked through the
+    initial dependency-doubling argument. AI agents selected the problem, developed
+    the proofs, wrote the code, ran checks and prepared the manuscript and this
+    port. The model listed is the recorded main session model. No separate
+    inventory of helper models or per-result cost is available.
+
+fidelity:
+  divergences: >-
+    This statement combines the size and depth results with the concrete witness.
+    Boolean lower bounds suffice because any universal merger must sort Boolean keys.
+    No novelty claim is made for the witness. Other results of the paper are omitted.
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: >-
+    Local automated checks cover the proof and its match to the standalone
+    statement. Totomanov’s citation acknowledges the original Young Merge result.
+    No independent human review of this submission is claimed.
+
+alignment:
+  namespace: "YoungLower"
+  statements:
+    - source: "Young Merge, 4 × 4 Young merger optimum"
+      lean: "YoungLower.optimalYoungMerge"
+      module: "Solution"
+      status: "proved"
+      note: "One witness attains size 21 and depth 4. Neither lower bound assumes the other."
+
+acknowledgements: >-
+  Jannis Harder for the pruning technique, David C. Van Voorhis for the earlier
+  construction, Anton Totomanov for posing the question and acknowledging the
+  4 × 4 result in his revised paper, SortForge for the witness and the developers
+  of Lean and the verification tools.
